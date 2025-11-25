@@ -1,0 +1,70 @@
+ <html>
+<head>
+<title>Stopwatch</title>
+</head>
+<body>
+<div class="wrapper">
+<h1>Stopwatch</h1>
+<p><span id="seconds">00</span><span id="milliseconds">00</span></p>
+<button id="button-start">Start</button>
+<button id="button-stop">Stop</button>
+<button id="button-reset">Reset</button>
+</div>
+<script>
+window.onload = function () {
+    let seconds = 0;
+    let milliseconds = 0;
+    let appendmilliseconds = document.getElementById("milliseconds");
+    let appendseconds = document.getElementById("seconds");
+    let buttonstart = document.getElementById("button-start");
+    let buttonstop = document.getElementById("button-stop");
+    let buttonreset = document.getElementById("button-reset");
+    let Interval ;
+
+    buttonstart.onclick = function(){
+        clearInterval(Interval);
+        Interval = setInterval(startTimer, 10);
+    }
+
+    buttonstop.onclick = function(){
+        clearInterval(Interval);
+    }
+
+    buttonreset.onclick = function(){
+        clearInterval(Interval);
+        milliseconds = "00";
+        seconds = "00";
+        appendmilliseconds.innerHTML = milliseconds;
+        appendseconds.innerHTML = seconds;
+    }
+
+    function startTimer() {
+        milliseconds++;
+
+        if (milliseconds < 10) {
+            appendmilliseconds.innerHTML = "0" + milliseconds;
+        }
+
+        if (milliseconds >= 10) {
+            appendmilliseconds.innerHTML = milliseconds;
+        }
+
+        if (milliseconds >= 100) {
+            seconds++;
+            appendseconds.innerHTML = "0" + seconds;
+            milliseconds = 0;
+            appendmilliseconds.innerHTML = "00";
+        }
+
+        if (seconds < 10) {
+            appendseconds.innerHTML = "0" + seconds;
+        }
+
+        if (seconds >= 10) {
+            appendseconds.innerHTML = seconds;
+        }
+    }
+}
+</script>
+</body>
+</html>
